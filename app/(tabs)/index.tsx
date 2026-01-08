@@ -12,6 +12,7 @@ import { getWatchlist } from '@/services/storage';
 import { useFocusEffect } from 'expo-router';
 import Toast from 'react-native-root-toast';
 import { notify } from '@/services/notification';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function SearchScreen() {
   const colorScheme = useColorScheme();
@@ -124,7 +125,17 @@ export default function SearchScreen() {
               onRefresh={() => getWatchlist().then(setWatchlist)} // Important for heart toggle
             />
           )}
-          // ... keep TextInput and ListEmptyComponent as they were
+          ListEmptyComponent={
+          <View style={tw`flex-1 items-center justify-center mt-32`}>
+            <View style={[tw`p-6 rounded-full mb-4`, { backgroundColor: isDarkTheme ? '#18181b' : '#f4f4f5' }]}>
+              <Ionicons name="film-outline" size={60} color={isDarkTheme ? '#3f3f46' : '#a1a1aa'} />
+            </View>
+            <Text style={[tw`text-xl font-bold mb-2`, { color: theme.text }]}>No movies found for "{query}"</Text>
+            <Text style={[tw`text-base text-center px-10`, { color: theme.tabIconDefault }]}>
+              Try a different search term to find movies.
+            </Text>
+          </View>
+          }
         />
       )}
     </View>
