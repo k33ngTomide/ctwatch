@@ -1,67 +1,81 @@
-🎬 CTWatch (CityWatch)
-A Premium Movie Discovery & Watchlist Experience
-CTWatch is a high-performance mobile application built with React Native (Expo) and TypeScript. It features dynamic movie discovery, persistent storage, and a fluid, theme-aware user interface designed for a modern cinematic experience.
+# 🎬 CTWatch (CityWatch) - Movie Discovery & Watchlist App
 
-✨ Features
-🔍 Infinite Discovery: Real-time search against the OMDb API with Endless Scroll pagination.
+A high-performance mobile application built for the **Technical Assessment**, focusing on API integration, data persistence, and a premium User Experience.
 
-❤️ Smart Watchlist: Persistent storage using AsyncStorage—your movies stay saved even after device restarts.
+---
 
-🌗 Adaptive Theming: Full support for Dark & Light modes, respecting system-wide preferences.
+## 🚀 1. How to Run the Project
 
-⚡ Feedback & Toasts: Instant visual confirmation for user actions (Add/Remove) using a custom notification service.
+### Prerequisites
+* **Node.js** (v18 or newer)
+* **Expo Go** app on your mobile device or an Android/iOS Emulator.
 
-🎨 Grid Layout: A modern, 2-column cinematic grid optimized for all screen sizes.
+### Installation & Launch
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/k33ngTomide/ctwatch.git](https://github.com/k33ngTomide/ctwatch.git)
+   cd ctwatch
 
-🛠️ Technical Stack & Architecture
-The Engine
-Framework: Expo (React Native) with File-based Routing (expo-router).
+**Install dependencies:**
 
-Language: TypeScript for strict type safety and reduced runtime errors.
-
-Networking: Axios with a centralized instance for robust error handling and request timeouts.
-
-Styling: twrnc (Tailwind CSS for React Native) for rapid, maintainable UI development.
-
-Architectural Highlights
-Decoupled Services: API logic and Storage logic are isolated in /services, making the UI components "lean" and easier to test.
-
-Performance Optimization: * React.memo on list items to prevent unnecessary re-renders during scrolling.
-
-useCallback & useFocusEffect to optimize data hydration and memory usage.
-
-Modular Notifications: A centralized notification.ts service to manage global UI feedback without prop-drilling.
-
-🚀 Getting Started
-Prerequisites
-Node.js (v18+)
-
-Expo Go app or an Emulator
-
-Installation
-Clone & Install
-
-Bash
-
-git clone https://github.com/k33ngTomide/ctwatch.git
-cd ctwatch
-npm install
-Environment Setup Create a .env file in the root directory:
+   npm install
+   Configure the Environment: Create a .env file in the root directory and add your OMDb API key:
 
 Code snippet
 
-EXPO_PUBLIC_OMDB_API_KEY=your_key_here
-Launch
+   EXPO_PUBLIC_OMDB_API_KEY=your_key_here
 
-Bash
+**Start the app:**
 
 npx expo start -c
-💾 The Persistence Strategy
-To meet the "Critical Test" requirement, I implemented a robust storage layer:
+Scan the QR code with Expo Go or press a for Android / i for iOS.
 
-Duplicate Prevention: The logic checks for existing imdbID before writing to prevent data pollution.
+🏗️ **2. Architectural Decisions**
+I adopted a modular service-oriented architecture to ensure the codebase remains clean, testable, and scalable.
 
-Hydration: Used useFocusEffect to ensure the Watchlist is always in sync with the physical disk whenever the user navigates, solving the common "stale data" bug in tab-based apps.
+**Folder Structure:**
 
-👤 Author
-Sodiq Akintomide Muiliyu React Native Developer
+/app: Leverages Expo Router for file-based Tab navigation.
+
+/components: Reusable UI components (e.g., MovieCard) to keep screens lean.
+
+/services: Decoupled logic. api.ts handles networking (Axios), and storage.ts handles data persistence.
+
+/types: Centralized TypeScript interfaces for API responses and Movie objects.
+
+State Management: Managed via React Hooks (useState, useCallback). To ensure the UI feels instantaneous, I implemented Optimistic Updates—the UI reflects changes before the asynchronous storage operation completes.
+
+Styling: Used twrnc (Tailwind for React Native). This allowed for rapid UI development with a consistent "streaming app" aesthetic while ensuring cross-platform responsiveness.
+
+💾 **3. Persistent Storage Logic **
+The persistence layer was designed to ensure that user data survives app restarts and process kills.
+
+Implementation: I used @react-native-async-storage/async-storage as the primary engine.
+
+**The Logic:**
+
+Saving: When a user toggles the "Heart" icon, the app performs a "read-modify-write" operation. It retrieves the current list, checks for duplicates using the imdbID, and then serializes the updated array back to disk.
+
+**Hydration**: In the Watchlist screen, I used the useFocusEffect hook from expo-router. This ensures that every time the user navigates to the Watchlist tab, the app re-syncs with the local storage, providing fresh data without manual refreshing.
+
+**Reliability**: Because AsyncStorage writes to the device's native persistent filesystem, the data remains intact even after a full system reboot.
+
+✨ **Features & Bonus Points Addressed**
+Beyond the core requirements, I implemented the following to demonstrate competence:
+
+[Bonus] Infinite Scroll: Automatically fetches the next page of results as the user scrolls (Pagination).
+
+[Bonus] Search Functionality: Dynamic search bar allowing users to find any movie beyond the initial "Marvel" list.
+
+[Bonus] Optimistic UI: Heart icons toggle instantly for a snappy, zero-latency feel.
+
+[Bonus] Empty States: Designed custom illustrations/messages for empty watchlists and search failures.
+
+[Bonus] Performance Optimization: Utilized React.memo and useCallback to prevent unnecessary re-renders in the FlatList.
+
+[Bonus] Adaptive Theming: Support for Dark and Light modes based on system preferences.
+
+[Bonus] Toast Notifications: Centralized notification service via react-native-root-toast for non-blocking feedback.
+
+👤 **Author**
+Sodiq Akintomide Muiliyu ---- Developer
