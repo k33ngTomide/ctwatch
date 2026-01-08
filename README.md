@@ -4,7 +4,7 @@ A high-performance mobile application built for the **Technical Assessment**, fo
 
 ---
 
-## 🚀 1. How to Run the Project
+##  1. How to Run the Project
 
 ### Prerequisites
 * **Node.js** (v18 or newer)
@@ -16,51 +16,46 @@ A high-performance mobile application built for the **Technical Assessment**, fo
    git clone [https://github.com/k33ngTomide/ctwatch.git](https://github.com/k33ngTomide/ctwatch.git)
    cd ctwatch
 
-**Install dependencies:**
+2. **Install dependencies:**
 
    npm install
    Configure the Environment: Create a .env file in the root directory and add your OMDb API key:
 
-Code snippet
-
-   EXPO_PUBLIC_OMDB_API_KEY=your_key_here
+   **Variable name**: EXPO_PUBLIC_OMDB_API_KEY=your_key_here
 
 **Start the app:**
 
 npx expo start -c
 Scan the QR code with Expo Go or press a for Android / i for iOS.
 
-🏗️ **2. Architectural Decisions**
-I adopted a modular service-oriented architecture to ensure the codebase remains clean, testable, and scalable.
+### 2. Architectural Decisions
+Modular Folder Structure:
 
-**Folder Structure:**
+/app: File-based routing using Expo Router (Tabs).
 
-/app: Leverages Expo Router for file-based Tab navigation.
+/components: Atomic UI elements (e.g., MovieCard) to maximize reusability.
 
-/components: Reusable UI components (e.g., MovieCard) to keep screens lean.
+/services: Decoupled logic for Axios (API) and AsyncStorage (Persistence).
 
-/services: Decoupled logic. api.ts handles networking (Axios), and storage.ts handles data persistence.
+State Management: Managed via React Hooks (useState, useCallback).
 
-/types: Centralized TypeScript interfaces for API responses and Movie objects.
+UI/UX: Styled with Tailwind (twrnc) for a modern, responsive interface. Implemented Infinite Scroll and Optimistic UI updates to ensure a high-performance feel.
 
-State Management: Managed via React Hooks (useState, useCallback). To ensure the UI feels instantaneous, I implemented Optimistic Updates—the UI reflects changes before the asynchronous storage operation completes.
+Theme: Dynamic support for System Dark/Light modes.
 
-Styling: Used twrnc (Tailwind for React Native). This allowed for rapid UI development with a consistent "streaming app" aesthetic while ensuring cross-platform responsiveness.
 
-💾 **3. Persistent Storage Logic **
-The persistence layer was designed to ensure that user data survives app restarts and process kills.
+## 3. Persistent Storage Logic 
+To satisfy the "Critical Test" requirement, I implemented a robust persistence layer:
 
-Implementation: I used @react-native-async-storage/async-storage as the primary engine.
+Engine: Used @react-native-async-storage/async-storage for local disk persistence.
 
-**The Logic:**
+Logic: * Saving: A "read-modify-write" utility in services/storage.ts checks for duplicate imdbIDs before saving to prevent data pollution.
 
-Saving: When a user toggles the "Heart" icon, the app performs a "read-modify-write" operation. It retrieves the current list, checks for duplicates using the imdbID, and then serializes the updated array back to disk.
+Hydration: Used the useFocusEffect hook on the Watchlist screen. This ensures the UI re-fetches the latest data from the device storage every time the tab is focused, solving the "stale data" issue across app restarts.
 
-**Hydration**: In the Watchlist screen, I used the useFocusEffect hook from expo-router. This ensures that every time the user navigates to the Watchlist tab, the app re-syncs with the local storage, providing fresh data without manual refreshing.
+**Durability**: Data is serialized to JSON and stored in the device's persistent filesystem, ensuring it survives process kills and reboots.
 
-**Reliability**: Because AsyncStorage writes to the device's native persistent filesystem, the data remains intact even after a full system reboot.
-
-✨ **Features & Bonus Points Addressed**
+### Features & Bonus Points Addressed
 Beyond the core requirements, I implemented the following to demonstrate competence:
 
 [Bonus] Infinite Scroll: Automatically fetches the next page of results as the user scrolls (Pagination).
@@ -77,5 +72,5 @@ Beyond the core requirements, I implemented the following to demonstrate compete
 
 [Bonus] Toast Notifications: Centralized notification service via react-native-root-toast for non-blocking feedback.
 
-👤 **Author**
+## Author
 Sodiq Akintomide Muiliyu ---- Developer
