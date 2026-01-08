@@ -17,18 +17,19 @@ A high-performance mobile application built for the **Technical Assessment**, fo
    cd ctwatch
 
 2. **Install dependencies:**
-
+   ```bash
    npm install
    Configure the Environment: Create a .env file in the root directory and add your OMDb API key:
 
    **Variable name**: EXPO_PUBLIC_OMDB_API_KEY=your_key_here
 
-**Start the app:**
+3. **Start the app:**
+   ```bash
+   npx expo start -c
 
-npx expo start -c
-Scan the QR code with Expo Go or press a for Android / i for iOS.
+   Scan the QR code with Expo Go or press a for Android / i for iOS.
 
-### 2. Architectural Decisions
+## 2. Architectural Decisions
 Modular Folder Structure:
 
 /app: File-based routing using Expo Router (Tabs).
