@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ctwatch",
+    "name": "CTWatch",
     "slug": "ctwatch",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,7 +14,13 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ctwatch",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +28,9 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ctwatch",
+      "usesCleartextTraffic": true
     },
     "web": {
       "bundler": "metro",
@@ -34,6 +42,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "51d2495b-77e0-423c-b3fe-f250d3fca640"
+      }
+    },
+    "owner": "akintomide"
   }
 }

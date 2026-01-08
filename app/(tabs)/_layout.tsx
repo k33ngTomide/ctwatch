@@ -1,57 +1,50 @@
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { FontAwesome, Ionicons } from '@expo/vector-icons';
 
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
-
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  
+  // Custom CTWatch Red, but falls back to theme tint if needed
+  const activeColor = '#E50914'; 
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
+        // Uses the Theme's tint color, or our specific CTWatch Red
+        tabBarActiveTintColor: activeColor,
+        tabBarInactiveTintColor: Colors[colorScheme ?? 'light'].tabIconDefault,
+        
+        // Header and TabBar background styles that adapt to Dark/Light mode
+        headerStyle: {
+          backgroundColor: colorScheme === 'dark' ? '#111' : '#fff',
+        },
+        headerTintColor: Colors[colorScheme ?? 'light'].text,
+        tabBarStyle: {
+          backgroundColor: colorScheme === 'dark' ? '#111' : '#fff',
+          borderTopWidth: 1,
+          borderTopColor: colorScheme === 'dark' ? '#222' : '#eee',
+        },
+        // Standard boilerplate fix for web hydration
         headerShown: useClientOnlyValue(false, true),
+
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'CTWatch',
+          tabBarIcon: ({ color }) => <Ionicons name="search" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="watchlist"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Watchlist',
+          tabBarIcon: ({ color }) => <FontAwesome name="bookmark" size={24} color={color} />,
         }}
       />
     </Tabs>
