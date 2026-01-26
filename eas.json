@@ -8,19 +8,25 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d"
+        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d",
+        "EXPO_PUBLIC_OMDB_BASE_URL": "http://www.omdbapi.com/",
+        "EXPO_PUBLIC_GUTENDEX_BASE_URL": "https://gutendex.com/books/"
       }
     },
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d"
+        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d",
+        "EXPO_PUBLIC_OMDB_BASE_URL": "http://www.omdbapi.com/",
+        "EXPO_PUBLIC_GUTENDEX_BASE_URL": "https://gutendex.com/books/"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d"
+        "EXPO_PUBLIC_OMDB_API_KEY": "d631a34d",
+        "EXPO_PUBLIC_OMDB_BASE_URL": "http://www.omdbapi.com/",
+        "EXPO_PUBLIC_GUTENDEX_BASE_URL": "https://gutendex.com/books/"
       }
     }
   },

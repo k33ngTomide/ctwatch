@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://www.omdbapi.com/';
+const BASE_URL = process.env.EXPO_PUBLIC_OMDB_BASE_URL || 'http://www.omdbapi.com/';
 
 // Create an instance to keep the BASE_URL centralized
 const api = axios.create({
@@ -9,8 +9,7 @@ const api = axios.create({
 });
 
 export const fetchMovies = async (query: string, page: number = 1) => {
-  // const API_KEY = process.env.EXPO_PUBLIC_OMDB_API_KEY;
-  const API_KEY = 'd631a34d';
+  const API_KEY = process.env.EXPO_PUBLIC_OMDB_API_KEY;
 
   try {
     

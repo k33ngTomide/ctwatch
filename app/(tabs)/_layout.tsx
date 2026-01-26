@@ -41,10 +41,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="book"
+        options={{
+          title: 'Books',
+          tabBarIcon: ({ color }) => <Ionicons name="book" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="watchlist"
         options={{
           title: 'Watchlist',
           tabBarIcon: ({ color }) => <FontAwesome name="bookmark" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="readlist"
+        options={{
+          title: 'Readlist',
+          tabBarIcon: ({ color }) => <Ionicons name="book" size={24} color={color} />,
         }}
       />
     </Tabs>
